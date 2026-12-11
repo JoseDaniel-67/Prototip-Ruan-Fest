@@ -1,0 +1,24 @@
+{
+  "name": "prototip-ruan-fest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ruan Fest - sistema de orçamentos de locação de brinquedos (API + frontend)",
+  "scripts": {
+    "install:api": "npm --prefix api install",
+    "start": "npm --prefix api start",
+    "dev": "npm --prefix api run dev",
+    "seed": "npm --prefix api run seed",
+    "test": "npm --prefix api test",
+    "lint": "eslint .",
+    "format": "prettier --write \"api/src/**/*.js\" \"api/features/**/*.js\" \"frontend/js/**/*.js\" \"frontend/css/*.css\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.5.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.8.4"
+  }
+}
