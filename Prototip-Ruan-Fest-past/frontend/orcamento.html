@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento - Ruan Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="barra-topo">
+            <h1 id="titulo">Orçamento</h1>
+            <a href="orcamentos.html" class="btn btn-cinza">Voltar para a lista</a>
+        </div>
+
+        <div id="mensagens"></div>
+
+        <div class="info-orcamento" id="info"></div>
+
+        <div class="cartoes" id="totais"></div>
+
+        <h2 class="secao">Total por escola</h2>
+        <table>
+            <thead><tr><th>Escola</th><th class="valor">Total</th></tr></thead>
+            <tbody id="totaisEscola"></tbody>
+        </table>
+
+        <!-- ================= DESLOCAMENTOS ================= -->
+        <div class="barra-topo">
+            <h2 class="secao" style="margin:28px 0 0;border:none">Deslocamentos (viagens)</h2>
+            <button type="button" class="btn" id="botaoNovoDeslocamento" hidden>Adicionar deslocamento</button>
+        </div>
+
+        <form id="formDeslocamento" class="formulario" novalidate autocomplete="off" hidden>
+            <h2 id="tituloDeslocamento">Novo deslocamento</h2>
+            <p><label for="dLocalidade">Localidade *:</label><select id="dLocalidade" name="localidadeId"></select></p>
+            <p><label for="dData">Data *:</label><input type="date" id="dData" name="dataDeslocamento"></p>
+            <p><label for="dDescricao">Descrição:</label><input type="text" id="dDescricao" name="descricao"></p>
+            <p><label for="dPrestador">Prestador:</label><input type="text" id="dPrestador" name="prestador"></p>
+            <p><label for="dValor">Valor (R$):</label><input type="number" id="dValor" name="valor" step="0.01" min="0">
+               <span class="dica">Em branco = "a informar"</span></p>
+            <p class="linha-botoes">
+                <button type="submit" class="btn">Salvar</button>
+                <button type="button" class="btn btn-cinza" data-fechar="formDeslocamento">Cancelar</button>
+            </p>
+        </form>
+
+        <table>
+            <thead><tr><th>Data</th><th>Localidade</th><th>Descrição</th><th>Prestador</th><th class="valor">Valor</th><th>Ações</th></tr></thead>
+            <tbody id="deslocamentos"></tbody>
+        </table>
+
+        <!-- ================= LOCAÇÕES ================= -->
+        <div class="barra-topo">
+            <h2 class="secao" style="margin:28px 0 0;border:none">Locações</h2>
+            <div>
+                <button type="button" class="btn" id="botaoNovaLocacao" hidden>Adicionar locação</button>
+                <button type="button" class="btn btn-cinza" id="botaoNovoItem" hidden>Adicionar item</button>
+            </div>
+        </div>
+
+        <form id="formLocacao" class="formulario" novalidate autocomplete="off" hidden>
+            <h2 id="tituloLocacao">Nova locação</h2>
+            <p><label for="lEscola">Escola *:</label><select id="lEscola" name="escolaId"></select></p>
+            <p><label for="lLocalidade">Localidade *:</label><select id="lLocalidade" name="localidadeId"></select></p>
+            <p><label for="lDeslocamento">Deslocamento:</label><select id="lDeslocamento" name="deslocamentoId"></select></p>
+            <p><label for="lData">Data do evento *:</label><input type="date" id="lData" name="dataEvento"></p>
+            <p><label for="lTurno">Turno *:</label>
+                <select id="lTurno" name="turno">
+                    <option value="MANHA">Manhã</option><option value="TARDE">Tarde</option><option value="NOITE">Noite</option>
+                </select></p>
+            <p><label for="lHorario">Horário de início:</label><input type="time" id="lHorario" name="horarioInicio"></p>
+            <p><label for="lAlunos">Quantidade de alunos *:</label><input type="number" id="lAlunos" name="qtdAlunos" min="1"></p>
+            <p><label for="lDuracao">Duração (horas) *:</label><input type="number" id="lDuracao" name="duracaoHoras" min="1" max="24" value="2">
+               <span class="dica" id="dicaDuracao">Ao criar, os itens padrão entram com o preço desta duração.</span></p>
+            <p class="linha-botoes">
+                <button type="submit" class="btn">Salvar</button>
+                <button type="button" class="btn btn-cinza" data-fechar="formLocacao">Cancelar</button>
+            </p>
+        </form>
+
+        <form id="formItem" class="formulario" novalidate autocomplete="off" hidden>
+            <h2 id="tituloItem">Novo item</h2>
+            <p><label for="iLocacao">Locação *:</label><select id="iLocacao" name="locacaoId"></select></p>
+            <p><label for="iTipo">Tipo *:</label>
+                <select id="iTipo" name="tipo"><option value="brinquedo">Brinquedo</option><option value="servico">Serviço extra</option></select></p>
+            <p><label for="iItem">Item *:</label><select id="iItem" name="itemId"></select></p>
+            <p><label for="iQuantidade">Quantidade *:</label><input type="number" id="iQuantidade" name="quantidade" min="1" value="1"></p>
+            <p><label for="iValor">Valor unitário (R$):</label><input type="number" id="iValor" name="valorUnitario" step="0.01" min="0">
+               <span class="dica">Em branco = usa o preço da tabela</span></p>
+            <p class="linha-botoes">
+                <button type="submit" class="btn">Salvar</button>
+                <button type="button" class="btn btn-cinza" data-fechar="formItem">Cancelar</button>
+            </p>
+        </form>
+
+        <div id="locacoes"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/orcamento.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamentos - Ruan Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="barra-topo">
+            <h1>Orçamentos</h1>
+            <button type="button" class="btn" id="botaoNovo" hidden>Novo orçamento</button>
+        </div>
+
+        <div id="mensagens"></div>
+
+        <form id="formulario" class="formulario" novalidate autocomplete="off" hidden>
+            <h2 id="tituloFormulario">Novo orçamento</h2>
+            <p>
+                <label for="cliente">Cliente *:</label>
+                <select id="cliente" name="clienteId"></select>
+            </p>
+            <p>
+                <label for="titulo">Título *:</label>
+                <input type="text" id="titulo" name="titulo">
+            </p>
+            <p>
+                <label for="dataEmissao">Data de emissão:</label>
+                <input type="date" id="dataEmissao" name="dataEmissao">
+            </p>
+            <p>
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+                    <option value="RASCUNHO">RASCUNHO</option>
+                    <option value="ENVIADO">ENVIADO</option>
+                    <option value="APROVADO">APROVADO</option>
+                    <option value="RECUSADO">RECUSADO</option>
+                </select>
+            </p>
+            <p>
+                <label for="observacoes">Observações:</label>
+                <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+            </p>
+            <p class="linha-botoes">
+                <button type="submit" class="btn" id="botaoSalvar">Salvar</button>
+                <button type="button" class="btn btn-cinza" id="botaoCancelar">Cancelar</button>
+            </p>
+        </form>
+
+        <table>
+            <thead>
+                <tr><th>Número</th><th>Título</th><th>Cliente</th><th>Emissão</th><th>Status</th><th class="valor">Total</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="linhas"><tr><td colspan="7" class="vazio">Carregando...</td></tr></tbody>
+        </table>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/orcamentos.js"></script>
+</body>
+</html>

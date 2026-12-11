@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastros - Ruan Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav id="navbar"></nav>
+
+    <main>
+        <div class="barra-topo">
+            <h1 id="titulo">Cadastros</h1>
+            <button type="button" class="btn" id="botaoNovo" hidden>Novo cadastro</button>
+        </div>
+
+        <div id="mensagens"></div>
+
+        <!-- formulário de cadastro/edição (montado pelo js/cadastros.js) -->
+        <form id="formulario" class="formulario" novalidate autocomplete="off" hidden>
+            <h2 id="tituloFormulario"></h2>
+            <div id="campos"></div>
+            <p class="linha-botoes">
+                <button type="submit" class="btn" id="botaoSalvar">Salvar</button>
+                <button type="button" class="btn btn-cinza" id="botaoCancelar">Cancelar</button>
+            </p>
+        </form>
+
+        <table>
+            <thead><tr id="cabecalho"></tr></thead>
+            <tbody id="linhas"></tbody>
+        </table>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cadastros.js"></script>
+</body>
+</html>
