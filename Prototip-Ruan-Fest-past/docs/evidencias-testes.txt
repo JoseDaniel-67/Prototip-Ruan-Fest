@@ -1,0 +1,579 @@
+EVIDÊNCIA DE EXECUÇÃO DOS TESTES AUTOMATIZADOS (Cucumber / BDD)
+Projeto: Ruan Fest  |  Comando: npm test  |  Data: 11/12/2026 02:47  |  Node v22.23.5
+Banco usado nos testes: SQLite em memória (zerado antes de cada cenário)
+==================================================================================
+
+
+Funcionalidade: Autenticação de usuários
+
+  Cenário: Cadastro de usuário realizado com sucesso                                              # features/autenticacao.feature:7
+    ✔ Quando eu me cadastro com nome "Maria Souza", e-mail "maria@teste.com" e senha "minhasenha" # features/steps/autenticacao.steps.js:44
+    ✔ Então o sistema deve retornar status HTTP 201                                               # features/steps/http.steps.js:15
+    ✔ E o usuário criado deve ter o perfil "OPERADOR"                                             # features/steps/autenticacao.steps.js:100
+    ✔ E a resposta deve trazer o e-mail "maria@teste.com"                                         # features/steps/autenticacao.steps.js:104
+    ✔ E a resposta não deve conter nenhuma senha                                                  # features/steps/http.steps.js:37
+
+  Cenário: Cadastro público nunca cria administradores  # features/autenticacao.feature:14
+    ✔ Quando eu me cadastro informando o perfil "ADMIN" # features/steps/autenticacao.steps.js:48
+    ✔ Então o sistema deve retornar status HTTP 201     # features/steps/http.steps.js:15
+    ✔ E o usuário criado deve ter o perfil "OPERADOR"   # features/steps/autenticacao.steps.js:100
+
+  Cenário: Cadastro com e-mail já utilizado                                                       # features/autenticacao.feature:19
+    ✔ Quando eu me cadastro com nome "Outro Admin", e-mail "admin@teste.com" e senha "minhasenha" # features/steps/autenticacao.steps.js:44
+    ✔ Então o sistema deve retornar status HTTP 409                                               # features/steps/http.steps.js:15
+
+  Cenário: Cadastro com senha muito curta                                                  # features/autenticacao.feature:23
+    ✔ Quando eu me cadastro com nome "Maria Souza", e-mail "maria@teste.com" e senha "123" # features/steps/autenticacao.steps.js:44
+    ✔ Então o sistema deve retornar status HTTP 400                                        # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "pelo menos 6 caracteres"                           # features/steps/http.steps.js:32
+
+  Cenário: Cadastro com e-mail inválido                                                            # features/autenticacao.feature:28
+    ✔ Quando eu me cadastro com nome "Maria Souza", e-mail "isso-nao-e-email" e senha "minhasenha" # features/steps/autenticacao.steps.js:44
+    ✔ Então o sistema deve retornar status HTTP 400                                                # features/steps/http.steps.js:15
+
+  Cenário: Login realizado com sucesso                   # features/autenticacao.feature:32
+    ✔ Dado que existe um usuário cadastrado              # features/steps/autenticacao.steps.js:10
+    ✔ Quando o usuário informar suas credenciais válidas # features/steps/autenticacao.steps.js:57
+    ✔ Então o sistema deve autenticar o usuário          # features/steps/autenticacao.steps.js:81
+    ✔ E retornar um token JWT                            # features/steps/autenticacao.steps.js:86
+    ✔ E a resposta não deve conter nenhuma senha         # features/steps/http.steps.js:37
+
+  Cenário: Login com senha incorreta                     # features/autenticacao.feature:39
+    ✔ Dado que existe um usuário cadastrado              # features/steps/autenticacao.steps.js:10
+    ✔ Quando o usuário informar uma senha incorreta      # features/steps/autenticacao.steps.js:64
+    ✔ Então o sistema deve retornar erro de autenticação # features/steps/autenticacao.steps.js:95
+
+  Cenário: Login com e-mail que não existe                                              # features/autenticacao.feature:44
+    ✔ Quando o usuário informar o e-mail "fantasma@teste.com" e a senha "qualquercoisa" # features/steps/autenticacao.steps.js:68
+    ✔ Então o sistema deve retornar erro de autenticação                                # features/steps/autenticacao.steps.js:95
+
+  Cenário: Login sem informar as credenciais                          # features/autenticacao.feature:48
+    ✔ Quando o usuário tentar fazer login sem informar as credenciais # features/steps/autenticacao.steps.js:72
+    ✔ Então o sistema deve retornar status HTTP 400                   # features/steps/http.steps.js:15
+
+  Cenário: Usuário inativo não consegue entrar                                             # features/autenticacao.feature:52
+    ✔ Dado que existe um usuário inativo com e-mail "inativo@teste.com" e senha "senha123" # features/steps/autenticacao.steps.js:15
+    ✔ Quando o usuário informar o e-mail "inativo@teste.com" e a senha "senha123"          # features/steps/autenticacao.steps.js:68
+    ✔ Então o sistema deve retornar erro de autenticação                                   # features/steps/autenticacao.steps.js:95
+
+  Cenário: Acesso a uma rota protegida sem autenticação # features/autenticacao.feature:57
+    ✔ Dado que o usuário não está autenticado           # features/steps/autenticacao.steps.js:19
+    ✔ Quando tentar acessar uma rota protegida          # features/steps/autenticacao.steps.js:76
+    ✔ Então o sistema deve retornar status HTTP 401     # features/steps/http.steps.js:15
+
+  Cenário: Acesso a uma rota protegida com token inválido # features/autenticacao.feature:62
+    ✔ Dado que o usuário possui um token inválido         # features/steps/autenticacao.steps.js:31
+    ✔ Quando tentar acessar uma rota protegida            # features/steps/autenticacao.steps.js:76
+    ✔ Então o sistema deve retornar status HTTP 401       # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "Token inválido"   # features/steps/http.steps.js:32
+
+  Cenário: Acesso com token assinado por outro segredo              # features/autenticacao.feature:68
+    ✔ Dado que o usuário possui um token assinado com outro segredo # features/steps/autenticacao.steps.js:39
+    ✔ Quando tentar acessar uma rota protegida                      # features/steps/autenticacao.steps.js:76
+    ✔ Então o sistema deve retornar status HTTP 401                 # features/steps/http.steps.js:15
+
+  Cenário: Acesso com token expirado                    # features/autenticacao.feature:73
+    ✔ Dado que o usuário possui um token expirado       # features/steps/autenticacao.steps.js:35
+    ✔ Quando tentar acessar uma rota protegida          # features/steps/autenticacao.steps.js:76
+    ✔ Então o sistema deve retornar status HTTP 401     # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "Token expirado" # features/steps/http.steps.js:32
+
+  Cenário: Consulta dos dados do usuário logado           # features/autenticacao.feature:79
+    ✔ Dado que estou autenticado como administrador       # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/auth/me"   # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200       # features/steps/http.steps.js:15
+    ✔ E a resposta deve trazer o e-mail "admin@teste.com" # features/steps/autenticacao.steps.js:104
+
+Funcionalidade: Controle de acesso por perfil
+
+  Cenário: Administrador pode excluir um cliente                     # features/autorizacao.feature:6
+    ✔ Dado que existe um cliente chamado "Prefeitura de Teste"       # features/steps/cadastros.steps.js:6
+    ✔ E que estou autenticado como administrador                     # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição DELETE para "/clientes/#cliente" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 204                  # features/steps/http.steps.js:15
+
+  Cenário: Usuário comum não pode excluir um cliente                 # features/autorizacao.feature:12
+    ✔ Dado que existe um cliente chamado "Prefeitura de Teste"       # features/steps/cadastros.steps.js:6
+    ✔ E que estou autenticado como usuário comum                     # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição DELETE para "/clientes/#cliente" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 403                  # features/steps/http.steps.js:15
+
+  Cenário: Usuário comum pode consultar clientes               # features/autorizacao.feature:18
+    ✔ Dado que existe um cliente chamado "Prefeitura de Teste" # features/steps/cadastros.steps.js:6
+    ✔ E que estou autenticado como usuário comum               # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição GET para "/clientes"       # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200            # features/steps/http.steps.js:15
+    ✔ E a resposta deve ser uma lista com 1 item               # features/steps/http.steps.js:27
+
+  Cenário: Usuário comum não pode cadastrar um cliente                 # features/autorizacao.feature:25
+    ✔ Dado que estou autenticado como usuário comum                    # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Novo", "tipo": "EMPRESA" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 403                    # features/steps/http.steps.js:15
+
+  Cenário: Usuário comum não pode editar um brinquedo                              # features/autorizacao.feature:33
+    ✔ Dado que existe um brinquedo chamado "Pula-pula de Teste"                    # features/steps/cadastros.steps.js:21
+    ✔ E que estou autenticado como usuário comum                                   # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição PUT para "/brinquedos/#brinquedo" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Nome Alterado" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 403                                # features/steps/http.steps.js:15
+
+  Cenário: Usuário comum não pode excluir um orçamento                   # features/autorizacao.feature:42
+    ✔ Dado que existe um cliente chamado "Prefeitura de Teste"           # features/steps/cadastros.steps.js:6
+    ✔ E que existe um orçamento para esse cliente                        # features/steps/cadastros.steps.js:31
+    ✔ E que estou autenticado como usuário comum                         # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição DELETE para "/orcamentos/#orcamento" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 403                      # features/steps/http.steps.js:15
+
+  Cenário: Usuário não autenticado não pode cadastrar                  # features/autorizacao.feature:49
+    ✔ Dado que o usuário não está autenticado                          # features/steps/autenticacao.steps.js:19
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Novo" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 401                    # features/steps/http.steps.js:15
+
+  Cenário: Usuário comum não acessa a gestão de usuários # features/autorizacao.feature:57
+    ✔ Dado que estou autenticado como usuário comum      # features/steps/autenticacao.steps.js:27
+    ✔ Quando eu faço uma requisição GET para "/usuarios" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 403      # features/steps/http.steps.js:15
+
+  Cenário: Administrador lista os usuários sem ver nenhuma senha # features/autorizacao.feature:62
+    ✔ Dado que estou autenticado como administrador              # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/usuarios"         # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200              # features/steps/http.steps.js:15
+    ✔ E a resposta deve ser uma lista com 2 itens                # features/steps/http.steps.js:27
+    ✔ E a resposta não deve conter nenhuma senha                 # features/steps/http.steps.js:37
+
+  Cenário: Administrador cadastra um novo administrador                # features/autorizacao.feature:69
+    ✔ Dado que estou autenticado como administrador                    # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/usuarios" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Novo Admin", "email": "novo@teste.com", "senha": "senha123", "perfil": "ADMIN" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                    # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "perfil" com o valor "ADMIN"    # features/steps/http.steps.js:23
+
+  Cenário: Administrador não pode excluir o próprio usuário # features/autorizacao.feature:78
+    ✔ Dado que estou autenticado como administrador         # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/auth/me"     # features/steps/http.steps.js:6
+    ✔ E eu faço uma requisição DELETE para "/usuarios/1"    # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 400         # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "próprio usuário"    # features/steps/http.steps.js:32
+
+  Cenário: Administrador não pode rebaixar o próprio perfil             # features/autorizacao.feature:85
+    ✔ Dado que estou autenticado como administrador                     # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição PUT para "/usuarios/1" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "perfil": "OPERADOR" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                     # features/steps/http.steps.js:15
+
+Funcionalidade: Catálogo de brinquedos e preços
+
+  Cenário: Cadastrar um brinquedo                                             # features/brinquedos.feature:9
+    ✔ Dado que estou autenticado como administrador                           # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/brinquedos" com o corpo:      # features/steps/http.steps.js:10
+        """
+        { "nome": "Pula-pula Gigante", "descricao": "Pula-pula de 5 metros" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                           # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "nome" com o valor "Pula-pula Gigante" # features/steps/http.steps.js:23
+
+  Cenário: Definir os preços de um brinquedo por duração                                  # features/brinquedos.feature:17
+    ✔ Dado que estou autenticado como administrador                                       # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um brinquedo chamado "Pula-pula Gigante"                            # features/steps/cadastros.steps.js:21
+    ✔ Quando eu faço uma requisição PUT para "/brinquedos/#brinquedo/precos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "precos": [ { "duracaoHoras": 2, "valor": 150 }, { "duracaoHoras": 3, "valor": 180 } ] }
+        """
+    ✔ Então o sistema deve retornar status HTTP 200                                       # features/steps/http.steps.js:15
+
+  Cenário: Não permite preço negativo                                                     # features/brinquedos.feature:25
+    ✔ Dado que estou autenticado como administrador                                       # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um brinquedo chamado "Pula-pula Gigante"                            # features/steps/cadastros.steps.js:21
+    ✔ Quando eu faço uma requisição PUT para "/brinquedos/#brinquedo/precos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "precos": [ { "duracaoHoras": 2, "valor": -10 } ] }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                                       # features/steps/http.steps.js:15
+
+  Cenário: Não permite brinquedo sem nome                                # features/brinquedos.feature:33
+    ✔ Dado que estou autenticado como administrador                      # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/brinquedos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "descricao": "Sem nome" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                      # features/steps/http.steps.js:15
+
+  Cenário: Não permite dois brinquedos com o mesmo nome                  # features/brinquedos.feature:40
+    ✔ Dado que estou autenticado como administrador                      # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um brinquedo chamado "Tobogã Premium"              # features/steps/cadastros.steps.js:21
+    ✔ Quando eu faço uma requisição POST para "/brinquedos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Tobogã Premium" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 409                      # features/steps/http.steps.js:15
+
+  Cenário: Excluir um brinquedo                                          # features/brinquedos.feature:48
+    ✔ Dado que estou autenticado como administrador                      # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um brinquedo chamado "Pula-pula Gigante"           # features/steps/cadastros.steps.js:21
+    ✔ Quando eu faço uma requisição DELETE para "/brinquedos/#brinquedo" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 204                      # features/steps/http.steps.js:15
+
+Funcionalidade: Cadastro de clientes (CRUD)
+
+  Cenário: Cadastrar um cliente                                                 # features/clientes.feature:9
+    ✔ Dado que estou autenticado como administrador                             # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo:          # features/steps/http.steps.js:10
+        """
+        { "nome": "Prefeitura de Teste", "tipo": "PREFEITURA", "documento": "12.345.678/0001-90" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                             # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "nome" com o valor "Prefeitura de Teste" # features/steps/http.steps.js:23
+    ✔ E a resposta deve conter o campo "tipo" com o valor "PREFEITURA"          # features/steps/http.steps.js:23
+
+  Cenário: Listar clientes                               # features/clientes.feature:18
+    ✔ Dado que estou autenticado como administrador      # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um cliente chamado "Cliente Um"    # features/steps/cadastros.steps.js:6
+    ✔ Quando eu faço uma requisição GET para "/clientes" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200      # features/steps/http.steps.js:15
+    ✔ E a resposta deve ser uma lista com 1 item         # features/steps/http.steps.js:27
+
+  Cenário: Buscar um cliente pelo id                                   # features/clientes.feature:24
+    ✔ Dado que estou autenticado como administrador                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um cliente chamado "Cliente Um"                  # features/steps/cadastros.steps.js:6
+    ✔ Quando eu faço uma requisição GET para "/clientes/#cliente"      # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200                    # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "nome" com o valor "Cliente Um" # features/steps/http.steps.js:23
+
+  Cenário: Buscar um cliente que não existe                   # features/clientes.feature:30
+    ✔ Dado que estou autenticado como administrador           # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/clientes/9999" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 404           # features/steps/http.steps.js:15
+
+  Cenário: Editar um cliente                                                   # features/clientes.feature:34
+    ✔ Dado que estou autenticado como administrador                            # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um cliente chamado "Cliente Um"                          # features/steps/cadastros.steps.js:6
+    ✔ Quando eu faço uma requisição PUT para "/clientes/#cliente" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Editado", "telefone": "(83) 99999-0000" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 200                            # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "nome" com o valor "Cliente Editado"    # features/steps/http.steps.js:23
+
+  Cenário: Excluir um cliente                                        # features/clientes.feature:43
+    ✔ Dado que estou autenticado como administrador                  # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um cliente chamado "Cliente Um"                # features/steps/cadastros.steps.js:6
+    ✔ Quando eu faço uma requisição DELETE para "/clientes/#cliente" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 204                  # features/steps/http.steps.js:15
+    ✔ Quando eu faço uma requisição GET para "/clientes/#cliente"    # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 404                  # features/steps/http.steps.js:15
+
+  Cenário: Não permite cadastrar cliente sem nome                      # features/clientes.feature:50
+    ✔ Dado que estou autenticado como administrador                    # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "tipo": "EMPRESA" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                    # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "nome"                          # features/steps/http.steps.js:32
+
+  Cenário: Não permite tipo de cliente inválido                            # features/clientes.feature:58
+    ✔ Dado que estou autenticado como administrador                        # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo:     # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Estranho", "tipo": "ALIEN" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                        # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "PREFEITURA, EMPRESA ou PARTICULAR" # features/steps/http.steps.js:32
+
+  Cenário: Não permite e-mail inválido no cliente                      # features/clientes.feature:66
+    ✔ Dado que estou autenticado como administrador                    # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Email", "email": "isso-nao-e-email" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                    # features/steps/http.steps.js:15
+
+  Cenário: Não permite dois clientes com o mesmo documento                # features/clientes.feature:73
+    ✔ Dado que estou autenticado como administrador                       # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um cliente chamado "Cliente Um"                     # features/steps/cadastros.steps.js:6
+    ✔ E eu faço uma requisição PUT para "/clientes/#cliente" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "documento": "111.111.111-11" }
+        """
+    ✔ Quando eu faço uma requisição POST para "/clientes" com o corpo:    # features/steps/http.steps.js:10
+        """
+        { "nome": "Cliente Dois", "documento": "111.111.111-11" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 409                       # features/steps/http.steps.js:15
+
+  Cenário: Rota inexistente retorna 404 em JSON                     # features/clientes.feature:85
+    ✔ Dado que estou autenticado como administrador                 # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/rota-que-nao-existe" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 404                 # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "Rota não encontrada"        # features/steps/http.steps.js:32
+
+Funcionalidade: Orçamentos de locação
+
+  Cenário: Criar um orçamento                                            # features/orcamentos.feature:14
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado       # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"              # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                    # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"               # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                         # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/orcamentos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "clienteId": "#cliente", "titulo": "Dia das Crianças", "dataEmissao": "2026-09-23" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                      # features/steps/http.steps.js:15
+    ✔ E o número do orçamento deve seguir o formato "AAAA-NNNN"          # features/steps/orcamentos.steps.js:21
+    ✔ E a resposta deve conter o campo "status" com o valor "RASCUNHO"   # features/steps/http.steps.js:23
+    ✔ E o orçamento deve ter sido elaborado pelo usuário logado          # features/steps/orcamentos.steps.js:30
+
+  Cenário: Não permite orçamento para cliente inexistente                # features/orcamentos.feature:24
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado       # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"              # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                    # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"               # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                         # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/orcamentos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "clienteId": 9999, "titulo": "Orçamento Fantasma" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                      # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "cliente não encontrado"          # features/steps/http.steps.js:32
+
+  Cenário: Não permite orçamento sem cliente                             # features/orcamentos.feature:32
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado       # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"              # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                    # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"               # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                         # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/orcamentos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "titulo": "Sem cliente" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                      # features/steps/http.steps.js:15
+
+  Cenário: Não permite orçamento sem título                              # features/orcamentos.feature:39
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado       # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"              # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                    # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"               # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                         # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição POST para "/orcamentos" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "clienteId": "#cliente" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                      # features/steps/http.steps.js:15
+
+  Cenário: Não permite status inválido                                             # features/orcamentos.feature:46
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                 # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                        # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                              # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                         # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                   # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                               # features/steps/cadastros.steps.js:31
+    ✔ Quando eu faço uma requisição PUT para "/orcamentos/#orcamento" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "status": "INVENTADO" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                                # features/steps/http.steps.js:15
+
+  Cenário: Aprovar um orçamento                                                    # features/orcamentos.feature:54
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                 # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                        # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                              # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                         # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                   # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                               # features/steps/cadastros.steps.js:31
+    ✔ Quando eu faço uma requisição PUT para "/orcamentos/#orcamento" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "status": "APROVADO" }
+        """
+    ✔ Então o sistema deve retornar status HTTP 200                                # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "status" com o valor "APROVADO"             # features/steps/http.steps.js:23
+
+  Cenário: Adicionar uma locação gera os itens padrão                                        # features/orcamentos.feature:63
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                           # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                  # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                        # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                   # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                             # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                         # features/steps/cadastros.steps.js:31
+    ✔ Quando eu faço uma requisição POST para "/orcamentos/#orcamento/locacoes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "escolaId": "#escola", "localidadeId": "#localidade", "dataEvento": "2026-10-02",
+          "turno": "MANHA", "qtdAlunos": 30, "duracaoHoras": 2 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                                          # features/steps/http.steps.js:15
+    ✔ E a locação criada deve ter 6 itens                                                    # features/steps/orcamentos.steps.js:26
+
+  Cenário: Não permite a mesma escola, data e turno duas vezes no orçamento                         # features/orcamentos.feature:73
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando eu faço uma requisição POST para "/orcamentos/#orcamento/locacoes" com o corpo:        # features/steps/http.steps.js:10
+        """
+        { "escolaId": "#escola", "localidadeId": "#localidade", "dataEvento": "2026-10-02",
+          "turno": "MANHA", "qtdAlunos": 10, "duracaoHoras": 2 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 409                                                 # features/steps/http.steps.js:15
+
+  Cenário: Vincular a locação a um deslocamento do mesmo orçamento                           # features/orcamentos.feature:83
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                           # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                  # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                        # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                   # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                             # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                         # features/steps/cadastros.steps.js:31
+    ✔ E que existe um deslocamento de 100 reais neste orçamento                              # features/steps/cadastros.steps.js:55
+    ✔ Quando eu faço uma requisição POST para "/orcamentos/#orcamento/locacoes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "escolaId": "#escola", "localidadeId": "#localidade", "deslocamentoId": "#deslocamento",
+          "dataEvento": "2026-10-02", "turno": "MANHA", "qtdAlunos": 20, "duracaoHoras": 2 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 201                                          # features/steps/http.steps.js:15
+    ✔ E a resposta deve conter o campo "deslocamentoId" com o valor "#deslocamento"          # features/steps/http.steps.js:23
+
+  Cenário: Não permite vincular a locação a um deslocamento de outro orçamento                # features/orcamentos.feature:94
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                            # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                   # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                         # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                    # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                              # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                          # features/steps/cadastros.steps.js:31
+    ✔ E que existe um deslocamento de 100 reais neste orçamento                               # features/steps/cadastros.steps.js:55
+    ✔ E que existe um segundo orçamento para esse cliente                                     # features/steps/cadastros.steps.js:65
+    ✔ Quando eu faço uma requisição POST para "/orcamentos/#orcamento2/locacoes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "escolaId": "#escola", "localidadeId": "#localidade", "deslocamentoId": "#deslocamento",
+          "dataEvento": "2026-10-02", "turno": "MANHA", "qtdAlunos": 20, "duracaoHoras": 2 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                                           # features/steps/http.steps.js:15
+    ✔ E a mensagem de erro deve conter "outro orçamento"                                      # features/steps/http.steps.js:32
+
+  Cenário: Não permite turno inválido                                                        # features/orcamentos.feature:106
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                           # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                  # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                        # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                   # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                             # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                         # features/steps/cadastros.steps.js:31
+    ✔ Quando eu faço uma requisição POST para "/orcamentos/#orcamento/locacoes" com o corpo: # features/steps/http.steps.js:10
+        """
+        { "escolaId": "#escola", "localidadeId": "#localidade", "dataEvento": "2026-10-02",
+          "turno": "MADRUGADA", "qtdAlunos": 10, "duracaoHoras": 2 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                                          # features/steps/http.steps.js:15
+
+  Cenário: Total calculado com uma locação de 2 horas e um deslocamento                             # features/orcamentos.feature:115
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ E que existe um deslocamento de 100 reais neste orçamento                                     # features/steps/cadastros.steps.js:55
+    ✔ Quando eu consulto os totais do orçamento                                                     # features/steps/orcamentos.steps.js:4
+    ✔ Então o subtotal dos brinquedos deve ser 960                                                  # features/steps/orcamentos.steps.js:13
+    ✔ E o total de deslocamento deve ser 100                                                        # features/steps/orcamentos.steps.js:17
+    ✔ E o total geral deve ser 1060                                                                 # features/steps/orcamentos.steps.js:8
+
+  Cenário: Total com locações de 2 e 3 horas                                                        # features/orcamentos.feature:124
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ E que existe uma locação dessa escola em "2026-10-03" no turno "MANHA" com duração de 3 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando eu consulto os totais do orçamento                                                     # features/steps/orcamentos.steps.js:4
+    ✔ Então o total geral deve ser 2060                                                             # features/steps/orcamentos.steps.js:8
+
+  Cenário: O preço do item fica congelado depois de criado                                          # features/orcamentos.feature:131
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando o preço do brinquedo "Pula-pula grande" passar a ser 999 reais para 2 horas            # features/steps/orcamentos.steps.js:35
+    ✔ E eu consulto os totais do orçamento                                                          # features/steps/orcamentos.steps.js:4
+    ✔ Então o total geral deve ser 960                                                              # features/steps/orcamentos.steps.js:8
+
+  Cenário: Total por escola                                                                         # features/orcamentos.feature:138
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando eu faço uma requisição GET para "/orcamentos/#orcamento/totais-por-escola"             # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 200                                                 # features/steps/http.steps.js:15
+    ✔ E a resposta deve ser uma lista com 1 item                                                    # features/steps/http.steps.js:27
+
+  Cenário: Não permite excluir cliente que já possui orçamento       # features/orcamentos.feature:145
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado   # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"          # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"           # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                     # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                 # features/steps/cadastros.steps.js:31
+    ✔ Quando eu faço uma requisição DELETE para "/clientes/#cliente" # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 409                  # features/steps/http.steps.js:15
+
+  Cenário: Excluir um orçamento remove suas locações                                                # features/orcamentos.feature:150
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando eu faço uma requisição DELETE para "/orcamentos/#orcamento"                            # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 204                                                 # features/steps/http.steps.js:15
+    ✔ Quando eu faço uma requisição GET para "/locacoes/#locacao"                                   # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 404                                                 # features/steps/http.steps.js:15
+
+  Cenário: Item de locação precisa ser brinquedo OU serviço                                         # features/orcamentos.feature:158
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado                                  # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"                                         # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"                                               # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"                                          # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                                                    # features/steps/autenticacao.steps.js:23
+    ✔ Dado que existe um orçamento para esse cliente                                                # features/steps/cadastros.steps.js:31
+    ✔ E que existe uma locação dessa escola em "2026-10-02" no turno "MANHA" com duração de 2 horas # features/steps/cadastros.steps.js:40
+    ✔ Quando eu faço uma requisição POST para "/locacoes/#locacao/itens" com o corpo:               # features/steps/http.steps.js:10
+        """
+        { "brinquedoId": 1, "servicoId": 1, "quantidade": 1 }
+        """
+    ✔ Então o sistema deve retornar status HTTP 400                                                 # features/steps/http.steps.js:15
+
+  Cenário: Orçamento inexistente retorna 404                       # features/orcamentos.feature:167
+    ✔ Dado que o catálogo de brinquedos e serviços está cadastrado # features/steps/cadastros.steps.js:27
+    ✔ E que existe um cliente chamado "Prefeitura de Teste"        # features/steps/cadastros.steps.js:6
+    ✔ E que existe uma escola chamada "Escola Modelo"              # features/steps/cadastros.steps.js:11
+    ✔ E que existe uma localidade chamada "Quadra Central"         # features/steps/cadastros.steps.js:16
+    ✔ E que estou autenticado como administrador                   # features/steps/autenticacao.steps.js:23
+    ✔ Quando eu faço uma requisição GET para "/orcamentos/9999"    # features/steps/http.steps.js:6
+    ✔ Então o sistema deve retornar status HTTP 404                # features/steps/http.steps.js:15
+
+2 hooks (2 passed)
+63 scenarios (63 passed)
+404 steps (404 passed)
+0m 3.553s (0m 3.331s executing your code)
