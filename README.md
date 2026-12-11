@@ -260,7 +260,7 @@ O arquivo `.env` **não** vai para o GitHub (está no `.gitignore`); o `.env.exa
 - Diagrama de classes: `docs/diagrama-classes.png` (fonte em `docs/classes.mmd`)
 - Descrição do problema: `docs/DESCRIÇÃO DO PROBLEMA.pdf`
 
-![MER](docs/mer.png)
+![MER](Prototip-Ruan-Fest-past/docs/mer.png)
 
 ### Regras de negócio
 
